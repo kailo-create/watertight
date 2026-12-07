@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2 分鐘自評｜你的業務團隊適合從哪裡開始｜滴水不漏 Watertight</title>
+<meta name="description" content="9 題勾選，看你的團隊適不適合、建議從哪一層開始。不會留下任何資料。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="readiness">
+<header id="site-header"></header>
+<main class="wrap">
+
+  <div class="hero" style="padding-bottom:24px">
+    <h1>2 分鐘，<br>看看你該從哪裡開始</h1>
+    <p class="lead">符合的打勾，送出就看得到建議。不用登入，不會留下任何資料。</p>
+  </div>
+
+  <section style="border-top:0;padding-top:0">
+    <div class="quiz" id="q">
+      <label><input type="checkbox" data-g="a">想知道下個月會進來多少，但只能問主管</label>
+      <label><input type="checkbox" data-g="a">案子推到哪，主要靠開會口頭講</label>
+      <label><input type="checkbox" data-g="a">主管要花時間整理業務的狀況跟你報告</label>
+      <label><input type="checkbox" data-g="b">常常聽到「那張單後來就沒下文了」</label>
+      <label><input type="checkbox" data-g="b">報價出去沒回音，常常拖到變成丟單</label>
+      <label><input type="checkbox" data-g="b">約好的回覆日、回款日，常常有人忘記</label>
+      <label><input type="checkbox" data-g="c">業務有好幾個團隊或分區</label>
+      <label><input type="checkbox" data-g="c">業務每天要回很多一樣的客戶問題</label>
+      <label><input type="checkbox" data-g="x">業務有 3 個人以上，平常用 LINE 聯絡</label>
+    </div>
+    <div class="ctas"><button class="cta" onclick="score()">看建議</button></div>
+    <div id="result"></div>
+  </section>
+
+</main>
+<div id="site-closing"></div>
+<footer id="site-footer"></footer>
+<script src="assets/layout.js"></script>
+<script>
+function score(){
+  var c=function(g){return document.querySelectorAll('#q input[data-g="'+g+'"]:checked').length};
+  var a=c('a'),b=c('b'),cc=c('c'),x=c('x'),n=a+b+cc+x,r=document.getElementById('result'),t;
+  if(n<=2){t='<h3>現在可能還不急</h3><p>重複追進度的狀況不多，先自己用 AI 工具整理就夠了。</p><p><a href="personal.html">看個人入門包 →</a></p>';}
+  else{
+    var tier=cc>=1&&n>=5?'第 3 層：全公司':(b>=1&&a>=2?'第 2 層：預估與警示':'第 1 層：進度看得到');
+    t='<h3>建議起點：'+tier+'</h3><p>勾了 '+n+' 項。不管最後做到哪一層，都建議先從<b>健檢</b>開始，確認哪些值得做、哪些先不要做。</p>';
+    if(a>=1)t+='<p>・你最缺的是<b>第一手的進度</b>：<a href="solutions.html#owner">看老闆業績助理 →</a></p>';
+    if(b>=1)t+='<p>・你有<b>容易漏掉的追蹤</b>：<a href="solutions.html#followup">看例行追蹤 →</a></p>';
+    if(cc>=1)t+='<p>・你的規模可以考慮<b>多團隊或客戶詢問</b>：<a href="pricing.html">看第 3 層 →</a></p>';
+    t+='<div class="ctas"><a class="cta" href="contact.html">先聊一次（不收費）</a></div>';
+  }
+  r.innerHTML=t;r.style.display='block';r.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+</script>
+</body>
+</html>
